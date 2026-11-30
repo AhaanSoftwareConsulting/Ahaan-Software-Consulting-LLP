@@ -102,9 +102,10 @@ export const createContact = async (data: ContactPayload) => {
   }
 };
 
+// Subscribe to Newsletter
 export const subscribeNewsletter = async (data: NewsletterPayload) => {
   try {
-    const response = await API.post("/newsletter", data);
+    const response = await API.post("/newsletter/add", data);
     return response.data;
   } catch (error) {
     console.error("❌ Error subscribing newsletter:", error);
@@ -112,12 +113,19 @@ export const subscribeNewsletter = async (data: NewsletterPayload) => {
   }
 };
 
-export const createForm = async (data: ConnectPayload) => {
+// Create Connect Form
+export const createForm = async (data: {
+  name: string;
+  email: string;
+  service: string;
+  budget: string;
+  projectDetails: string;
+}) => {
   try {
-    const response = await API.post("/form", data);
+    const response = await API.post("/connect/add", data);
     return response.data;
   } catch (error) {
-    console.error("❌ Error submitting form:", error);
+    console.error("Error submitting connect form:", error);
     throw error;
   }
 };

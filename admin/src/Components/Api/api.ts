@@ -68,11 +68,31 @@ export const deleteBlogAPI = (id: string) => API.delete(`/blogs/${id}`);
 // =======================
 // Contact Form
 // =======================
+// =======================
+// Connect Form
+// =======================
+
+// Get All Connect Forms
 export const getForms = async () => {
-  const response = await API.get("/form");
-  return response.data;
+  try {
+    const response = await API.get("/connect/all");
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching connect forms:", error);
+    throw error;
+  }
 };
 
+// Get Connect Form Count
+export const getConnectFormCount = async () => {
+  try {
+    const response = await API.get("/connect/count");
+    return response.data;
+  } catch (error) {
+    console.error("Error fetching connect form count:", error);
+    throw error;
+  }
+};
 export const getContact = () => API.get("/contact/all");
 
 export const getContactCount = () => API.get("/contact/count");
@@ -228,8 +248,13 @@ export const rejectUserAPI = (id: string) => API.put(`/auth/reject/${id}`);
 // Newsletter
 // =======================
 export const getNewsletterSubscribers = async () => {
-  const response = await API.get("/newsletter");
-  return response.data;
+  try {
+    const response = await API.get("/newsletter/all");
+    return response.data;
+  } catch (error) {
+    console.error("❌ Error fetching newsletter subscribers:", error);
+    throw error;
+  }
 };
 
 export default API;
