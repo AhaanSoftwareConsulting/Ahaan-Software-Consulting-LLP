@@ -96,7 +96,7 @@ export const Header = () => {
               <a href="https://www.instagram.com/ahaansoftware" target="_blank" rel="noopener noreferrer">
                 <InstagramLogo size={24} weight="light" className="text-[#CE8827] w-6 h-6 xl:w-7 xl:h-7" />
               </a>
-              <a href="https://www.facebook.com/ahaansoftware" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.facebook.com/ahaansoftwareconsulting" target="_blank" rel="noopener noreferrer">
                 <FacebookLogo size={24} weight="light" className="text-[#CE8827] w-6 h-6 xl:w-7 xl:h-7" />
               </a>
               <a href="https://www.linkedin.com/company/ahaansoftware" target="_blank" rel="noopener noreferrer">
