@@ -74,7 +74,7 @@ export const Header = () => {
               <MapPinIcon size={34} weight="light" className="text-[#CE8827] w-8 h-8 xl:w-9 xl:h-9 shrink-0" />
               <div className="whitespace-nowrap">
                 <h5 className="text-xs lg:text-[15px] xl:text-[17px] font-semibold">
-                  Bengal Eco Intelligent Park
+                  UNIT 311, Arch Square, X2, EP Block
                 </h5>
                 <p className="text-[11px] lg:text-xs xl:text-sm text-gray-500">Sector V, Kolkata </p>
               </div>
@@ -96,7 +96,7 @@ export const Header = () => {
               <a href="https://www.instagram.com/ahaansoftware" target="_blank" rel="noopener noreferrer">
                 <InstagramLogo size={24} weight="light" className="text-[#CE8827] w-6 h-6 xl:w-7 xl:h-7" />
               </a>
-              <a href="https://www.facebook.com/ahaansoftware" target="_blank" rel="noopener noreferrer">
+              <a href="https://www.facebook.com/ahaansoftwareconsulting" target="_blank" rel="noopener noreferrer">
                 <FacebookLogo size={24} weight="light" className="text-[#CE8827] w-6 h-6 xl:w-7 xl:h-7" />
               </a>
               <a href="https://www.linkedin.com/company/ahaansoftware" target="_blank" rel="noopener noreferrer">
