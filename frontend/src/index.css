@@ -212,3 +212,9 @@
 .animate-bounce-slow {
   animation: float 6s ease-in-out infinite;
 }
+
+
+a, span {
+  font-family: "Jost", sans-serif !important;
+}
+

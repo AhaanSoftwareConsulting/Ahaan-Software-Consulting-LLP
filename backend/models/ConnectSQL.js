@@ -30,12 +30,20 @@ const Connect = sequelize.define(
         "App Development",
         "UI/UX Design",
         "E-Commerce Development",
-        "Digital Marketing"
+        "Digital Marketing",
       ),
       allowNull: false,
     },
     budget: {
-      type: DataTypes.ENUM("Below $1000", "$1000 - $5000", "Above $5000"),
+      type: DataTypes.ENUM(
+        "Below $1000",
+        "$1000 - $5000",
+        "Above $5000",
+        "$1,000 - $2,500",
+        "$2,500 - $5,000",
+        "$5,000 - $10,000",
+        "$10,000+",
+      ),
       allowNull: false,
     },
     projectDetails: {
@@ -46,7 +54,7 @@ const Connect = sequelize.define(
   {
     tableName: "connect_data",
     timestamps: true,
-  }
+  },
 );
 
 module.exports = Connect;
