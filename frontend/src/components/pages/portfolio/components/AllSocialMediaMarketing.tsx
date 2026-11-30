@@ -82,8 +82,6 @@ export function AllSocialMediaMarketing() {
 
         const data = await getAllSocialMediaMarketingAPI();
 
-        console.log("Social Media API Data:", data);
-
         setSocialMedia(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("❌ Failed to load social media posts:", error);

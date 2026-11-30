@@ -111,10 +111,6 @@ const AllEcommerce = () => {
           developmentData = developmentRes;
         }
 
-        console.log("Development API Response:", developmentRes);
-
-        console.log("All Development Data:", developmentData);
-
         // =================================================
         // FILTER E-COMMERCE DEVELOPMENTS
         // =================================================
@@ -125,8 +121,6 @@ const AllEcommerce = () => {
               .trim()
               .toLowerCase() === "e-commerce",
         );
-
-        console.log("E-Commerce Developments:", ecommerceDevelopments);
 
         // =================================================
         // SET STATE
