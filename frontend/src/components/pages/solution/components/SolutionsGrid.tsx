@@ -12,7 +12,6 @@ const SolutionsGrid: React.FC = () => {
     const fetchSolutions = async () => {
       try {
         const data = await getAllSolutions();
-        console.log(data);
         setSolutions(data);
       } catch (error) {
         console.error(error);

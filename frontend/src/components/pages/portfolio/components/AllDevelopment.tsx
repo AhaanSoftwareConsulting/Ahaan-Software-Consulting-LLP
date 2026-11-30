@@ -131,9 +131,6 @@ export function AllDevelopment() {
         const res = await getAllDevelopmentsAPI();
 
         const rawData = res?.data?.data;
-
-        console.log("Development API Response:", rawData);
-
         if (!Array.isArray(rawData)) {
           if (!cancelled) {
             setItems([]);
@@ -171,7 +168,6 @@ export function AllDevelopment() {
               : "others",
         }));
 
-        console.log("Processed Development Data:", data);
 
         if (!cancelled) {
           setItems(data);

@@ -79,8 +79,6 @@ export function AllAppDevelopment() {
 
         const data = await getAllAppDevelopmentsAPI();
 
-        console.log("App Development API Data:", data);
-
         setAppDevelopments(Array.isArray(data) ? data : []);
       } catch (error) {
         console.error("❌ Failed to fetch app development projects:", error);
