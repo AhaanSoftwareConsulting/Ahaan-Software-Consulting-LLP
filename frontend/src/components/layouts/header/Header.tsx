@@ -42,7 +42,7 @@ export const Header = () => {
           {/* Logo */}
           <a href="/">
             <img
-              src="https://ahaanmedia.com/ahaanwebsite/layouts/asc.webp"
+              src="/asc-logo.webp"
               alt="Logo"
               className="h-11 lg:h-12 xl:h-14 object-contain shrink-0"
             />
