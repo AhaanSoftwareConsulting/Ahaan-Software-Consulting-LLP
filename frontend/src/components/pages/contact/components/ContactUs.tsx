@@ -403,8 +403,8 @@ export const ContactUs: React.FC = () => {
               >
                 Send Project Details
               </button>
-              <p className="mt-[5px] text-[14px] text-gray-600">We will use your information only to respond to this inquiry. See our: 
-                <a href="/policy/privacy-policy" className="text-blue-500 hover:underline">
+              <p className="text-center mt-[5px] text-[14px] text-gray-600">We will use your information only to respond to this inquiry. See our:  
+                <a href="/policy/privacy-policy" className="text-dark-900 hover:underline font-extrabold">
                   Privacy Policy
                 </a>
               </p>

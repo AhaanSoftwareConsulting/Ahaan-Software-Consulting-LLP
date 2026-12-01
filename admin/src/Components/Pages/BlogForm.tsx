@@ -180,7 +180,7 @@ const BlogForm: React.FC = () => {
             </label>
             <div className="overflow-hidden rounded-xl border border-gray-300 bg-white shadow-sm">
               <Editor
-                apiKey="r1zfinrrh0tqrbcpfar1ovisttlkimq7pdoffkni7z3rv31s"
+                apiKey="am0ed4z2fbqy58z28jljxlbija11pzhb7v312hypbfhvcy2b"
                 value={content}
                 onEditorChange={(newContent) => setContent(newContent)}
                 init={{
