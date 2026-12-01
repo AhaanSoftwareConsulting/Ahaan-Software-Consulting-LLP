@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+qa-report.json
+qa-shots/
+scripts/

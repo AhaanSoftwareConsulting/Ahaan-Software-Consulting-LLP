@@ -113,10 +113,8 @@ export const AboutSection: React.FC = () => {
             </ul>
 
             <p className="lg:text-lg text-sm leading-relaxed">
-              <p className="lg:text-lg text-sm leading-relaxed">
                 That's the entire model. No middle layers, no handoffs, and zero
                 unexpected surprises.
-              </p>
             </p>
 
             {/* Support Call Section */}
