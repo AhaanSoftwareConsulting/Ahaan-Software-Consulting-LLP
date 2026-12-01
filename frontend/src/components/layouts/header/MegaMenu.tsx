@@ -110,6 +110,7 @@ export const MegaMenu: React.FC<MegaMenuProps> = ({ menu, solutions }) => {
       <NavLink
         key={path + title}
         to={path}
+        reloadDocument
         onMouseEnter={onHover}
         className={`group/item flex min-h-[68px] w-full items-center gap-3 rounded-lg px-3.5 py-2.5 transition-all duration-200 border ${
           isActive
