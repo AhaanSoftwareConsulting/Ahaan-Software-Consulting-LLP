@@ -156,6 +156,7 @@ export const Header = () => {
                   <li key={menu.path} className="group">
                     <NavLink
                       to={menu.path}
+                      reloadDocument
                       className={({ isActive }) =>
                         `relative flex items-center gap-1.5 py-7 text-[12px] lg:text-[13px] xl:text-[14px] 2xl:text-[16px] font-medium Capitalize tracking-wide whitespace-nowrap transition-all duration-300
 
