@@ -23,6 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 
-frontend/qa-report.json
-frontend/qa-shots/
-frontend/scripts/
+qa-report.json
+qa-shots/
+scripts/
