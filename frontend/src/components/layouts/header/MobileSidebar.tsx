@@ -81,6 +81,7 @@ export const MobileSidebar = ({
                       <div className="flex w-full items-center justify-between border-b border-white/5 text-[15px] uppercase text-white transition hover:bg-[#222]">
                         <NavLink
                           to={menu.path || "#"}
+                          reloadDocument
                           onClick={() => setMenuOpen(false)}
                           className={({ isActive }) =>
                             `flex-1 px-6 py-3 ${
@@ -118,6 +119,7 @@ export const MobileSidebar = ({
                               <NavLink
                                 key={item.id || item.slug}
                                 to={`/solution/${item.slug}`}
+                                reloadDocument
                                 onClick={() => setMenuOpen(false)}
                                 className={({ isActive }) =>
                                   `block border-b border-white/5 bg-[#1e1e1e] px-10 py-3 text-sm transition ${
@@ -135,6 +137,7 @@ export const MobileSidebar = ({
                               <NavLink
                                 key={item.path + item.name}
                                 to={item.path}
+                                reloadDocument
                                 onClick={() => setMenuOpen(false)}
                                 className={({ isActive }) =>
                                   `block border-b border-white/5 bg-[#1e1e1e] px-10 py-3 text-sm transition ${
@@ -152,6 +155,7 @@ export const MobileSidebar = ({
                   ) : (
                     <NavLink
                       to={menu.path || "#"}
+                      reloadDocument
                       onClick={() => setMenuOpen(false)}
                       className={({ isActive }) =>
                         `block border-b border-white/5 px-6 py-3 text-[15px] uppercase transition ${
