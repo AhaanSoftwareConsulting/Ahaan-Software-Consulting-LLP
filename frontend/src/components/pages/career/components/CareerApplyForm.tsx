@@ -101,11 +101,11 @@ export const CareerApplyForm: React.FC<ApplyFormProps> = ({ currentJob }) => {
       const response = await axios.post(
         "https://ahaan-admin.ahaanmedia.com/wp-json/career/v1/apply",
         formData,
-        {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-        },
+        // {
+        //   headers: {
+        //     "Content-Type": "multipart/form-data",
+        //   },
+        // },
       );
 
       console.log(response.data);
