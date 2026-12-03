@@ -16,7 +16,7 @@ const PayglocalButton: React.FC = () => {
     script.async = true;
 
     payBtnRef.current?.appendChild(script);
-  }, []);
+  }, []); 
 
   return (
     <div className="mt-6 w-full flex justify-start">
