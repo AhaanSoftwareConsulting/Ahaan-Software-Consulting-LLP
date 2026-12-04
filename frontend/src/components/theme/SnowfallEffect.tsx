@@ -4,16 +4,7 @@ import Snowfall from "react-snowfall";
 
 /* ================= CHRISTMAS ITEMS ================= */
 
-const CHRISTMAS_ITEMS = [
-  "🎁",
-  "🎄",
-  "🎁",
-  "⭐",
-  "🔔",
-  "🎄",
-  "✨",
-  "❄️",
-];
+const CHRISTMAS_ITEMS = ["🎁", "🎄", "🎁", "⭐", "🔔", "🎄", "✨", "❄️"];
 
 interface FallingItem {
   id: number;
@@ -99,18 +90,9 @@ const Deer = ({
 
     {/* Body */}
 
-    <ellipse
-      cx="30"
-      cy="56"
-      rx="22"
-      ry="11"
-      fill="#8B5E3C"
-    />
+    <ellipse cx="30" cy="56" rx="22" ry="11" fill="#8B5E3C" />
 
-    <path
-      d="M42 50 54 34 62 40 52 60Z"
-      fill="#8B5E3C"
-    />
+    <path d="M42 50 54 34 62 40 52 60Z" fill="#8B5E3C" />
 
     <ellipse
       cx="62"
@@ -144,12 +126,7 @@ const Deer = ({
 
     {/* Eye */}
 
-    <circle
-      cx="63.5"
-      cy="35.5"
-      r="1.3"
-      fill="#1b1b1b"
-    />
+    <circle cx="63.5" cy="35.5" r="1.3" fill="#1b1b1b" />
 
     {/* Nose */}
 
@@ -175,11 +152,7 @@ const Deer = ({
 /* ================= SANTA SLEIGH ================= */
 
 const SantaSleigh = () => (
-  <svg
-    viewBox="0 0 310 110"
-    className="santa-sleigh-svg"
-    aria-hidden="true"
-  >
+  <svg viewBox="0 0 310 110" className="santa-sleigh-svg" aria-hidden="true">
     {/* Reindeer Harness */}
 
     <path
@@ -196,104 +169,42 @@ const SantaSleigh = () => (
 
     {/* Gift Bag */}
 
-    <rect
-      x="20"
-      y="30"
-      width="12"
-      height="12"
-      rx="1.5"
-      fill="#1E88E5"
-    />
+    <rect x="20" y="30" width="12" height="12" rx="1.5" fill="#1E88E5" />
 
-    <rect
-      x="25"
-      y="30"
-      width="2.5"
-      height="12"
-      fill="#fff"
-    />
+    <rect x="25" y="30" width="2.5" height="12" fill="#fff" />
 
     {/* Santa Sack */}
 
-    <path
-      d="M17 66Q8 40 28 38Q42 40 38 66Z"
-      fill="#8D5A2B"
-    />
+    <path d="M17 66Q8 40 28 38Q42 40 38 66Z" fill="#8D5A2B" />
 
     {/* Santa Body */}
 
-    <ellipse
-      cx="66"
-      cy="56"
-      rx="15"
-      ry="14"
-      fill="#D32F2F"
-    />
+    <ellipse cx="66" cy="56" rx="15" ry="14" fill="#D32F2F" />
 
-    <rect
-      x="52"
-      y="58"
-      width="28"
-      height="4"
-      fill="#222"
-    />
+    <rect x="52" y="58" width="28" height="4" fill="#222" />
 
-    <rect
-      x="62"
-      y="57"
-      width="7"
-      height="6"
-      fill="#FFD54F"
-    />
+    <rect x="62" y="57" width="7" height="6" fill="#FFD54F" />
 
     {/* Santa Face */}
 
-    <circle
-      cx="66"
-      cy="35"
-      r="8.5"
-      fill="#F4C7A1"
-    />
+    <circle cx="66" cy="35" r="8.5" fill="#F4C7A1" />
 
     <circle cx="63" cy="34" r="1" fill="#333" />
     <circle cx="69" cy="34" r="1" fill="#333" />
 
-    <circle
-      cx="66"
-      cy="37"
-      r="1.6"
-      fill="#E8A07A"
-    />
+    <circle cx="66" cy="37" r="1.6" fill="#E8A07A" />
 
     {/* Beard */}
 
-    <path
-      d="M57.5 37Q66 58 74.5 37Q66 43 57.5 37Z"
-      fill="#fff"
-    />
+    <path d="M57.5 37Q66 58 74.5 37Q66 43 57.5 37Z" fill="#fff" />
 
     {/* Santa Hat */}
 
-    <path
-      d="M57 31Q58 14 72 14Q80 14 83 24Q76 22 75 31Z"
-      fill="#D32F2F"
-    />
+    <path d="M57 31Q58 14 72 14Q80 14 83 24Q76 22 75 31Z" fill="#D32F2F" />
 
-    <rect
-      x="55.5"
-      y="28.5"
-      width="21"
-      height="5"
-      rx="2.5"
-      fill="#fff"
-    />
+    <rect x="55.5" y="28.5" width="21" height="5" rx="2.5" fill="#fff" />
 
-    <circle
-      cx="83"
-      cy="25"
-      r="4"
-      fill="#fff"
-    />
+    <circle cx="83" cy="25" r="4" fill="#fff" />
 
     {/* Waving Hand */}
 
@@ -305,12 +216,7 @@ const SantaSleigh = () => (
         strokeLinecap="round"
       />
 
-      <circle
-        cx="94"
-        cy="43"
-        r="3.2"
-        fill="#fff"
-      />
+      <circle cx="94" cy="43" r="3.2" fill="#fff" />
     </g>
 
     {/* Sleigh */}
@@ -320,28 +226,13 @@ const SantaSleigh = () => (
       fill="#B71C1C"
     />
 
-    <rect
-      x="22"
-      y="58"
-      width="94"
-      height="4"
-      rx="2"
-      fill="#FFD54F"
-    />
+    <rect x="22" y="58" width="94" height="4" rx="2" fill="#FFD54F" />
 
-    <path
-      d="M25 72H114"
-      stroke="#FFD54F"
-      strokeWidth="2.5"
-    />
+    <path d="M25 72H114" stroke="#FFD54F" strokeWidth="2.5" />
 
     {/* Sleigh Runners */}
 
-    <path
-      d="M44 92V100M90 92V100"
-      stroke="#FFD54F"
-      strokeWidth="2.5"
-    />
+    <path d="M44 92V100M90 92V100" stroke="#FFD54F" strokeWidth="2.5" />
 
     <path
       d="M8 96Q8 103 16 103H110Q124 103 122 90"
@@ -351,12 +242,7 @@ const SantaSleigh = () => (
       strokeLinecap="round"
     />
 
-    <circle
-      cx="118"
-      cy="58"
-      r="3"
-      fill="#FFE08A"
-    />
+    <circle cx="118" cy="58" r="3" fill="#FFE08A" />
   </svg>
 );
 
@@ -387,8 +273,7 @@ const SantaAnimation = () => {
     const FLIGHT_DURATION = 16;
     const WAVE_HEIGHT = 75;
 
-    const SANTA_WIDTH =
-      window.innerWidth <= 768 ? 155 : 210;
+    const SANTA_WIDTH = window.innerWidth <= 768 ? 155 : 210;
 
     const gifts: FallingGift[] = [];
 
@@ -398,10 +283,7 @@ const SantaAnimation = () => {
       width = window.innerWidth;
       height = window.innerHeight;
 
-      const dpr = Math.min(
-        window.devicePixelRatio || 1,
-        2
-      );
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -424,8 +306,7 @@ const SantaAnimation = () => {
         ["#F57C00", "#FFFFFF"],
       ];
 
-      const selected =
-        colors[Math.floor(Math.random() * colors.length)];
+      const selected = colors[Math.floor(Math.random() * colors.length)];
 
       gifts.push({
         x,
@@ -459,12 +340,7 @@ const SantaAnimation = () => {
       ctx.globalAlpha *= 0.15;
       ctx.fillStyle = "#000";
 
-      ctx.fillRect(
-        -size / 2 + 2,
-        -size / 2 + 4,
-        size,
-        size
-      );
+      ctx.fillRect(-size / 2 + 2, -size / 2 + 4, size, size);
 
       // Gift Body
 
@@ -472,32 +348,17 @@ const SantaAnimation = () => {
 
       ctx.fillStyle = gift.color;
 
-      ctx.fillRect(
-        -size / 2,
-        -size / 2 + size * 0.15,
-        size,
-        size * 0.85
-      );
+      ctx.fillRect(-size / 2, -size / 2 + size * 0.15, size, size * 0.85);
 
       // Gift Lid
 
-      ctx.fillRect(
-        -size * 0.58,
-        -size / 2,
-        size * 1.16,
-        size * 0.25
-      );
+      ctx.fillRect(-size * 0.58, -size / 2, size * 1.16, size * 0.25);
 
       // Ribbon
 
       ctx.fillStyle = gift.ribbon;
 
-      ctx.fillRect(
-        -size * 0.09,
-        -size / 2,
-        size * 0.18,
-        size
-      );
+      ctx.fillRect(-size * 0.09, -size / 2, size * 0.18, size);
 
       // Ribbon Bow
 
@@ -510,7 +371,7 @@ const SantaAnimation = () => {
         size * 0.12,
         -0.5,
         0,
-        Math.PI * 2
+        Math.PI * 2,
       );
 
       ctx.ellipse(
@@ -520,7 +381,7 @@ const SantaAnimation = () => {
         size * 0.12,
         0.5,
         0,
-        Math.PI * 2
+        Math.PI * 2,
       );
 
       ctx.fill();
@@ -533,10 +394,7 @@ const SantaAnimation = () => {
     const animate = (now: number) => {
       if (!lastTime) lastTime = now;
 
-      const dt = Math.min(
-        (now - lastTime) / 1000,
-        0.04
-      );
+      const dt = Math.min((now - lastTime) / 1000, 0.04);
 
       lastTime = now;
       elapsed += dt;
@@ -545,8 +403,7 @@ const SantaAnimation = () => {
        * Santa Flight Progress
        */
 
-      const progress =
-        (elapsed % FLIGHT_DURATION) / FLIGHT_DURATION;
+      const progress = (elapsed % FLIGHT_DURATION) / FLIGHT_DURATION;
 
       /*
        * Left to Right Movement
@@ -555,18 +412,16 @@ const SantaAnimation = () => {
       const startX = -SANTA_WIDTH - 30;
       const endX = width + 30;
 
-      const santaX =
-        startX + (endX - startX) * progress;
+      const santaX = startX + (endX - startX) * progress;
 
       /*
        * Wave Movement
        * Screen Middle
        */
 
-      const centerY = height * 0.50;
+      const centerY = height * 0.5;
 
-      const waveY =
-        Math.sin(progress * Math.PI * 4) * WAVE_HEIGHT;
+      const waveY = Math.sin(progress * Math.PI * 4) * WAVE_HEIGHT;
 
       const santaY = centerY + waveY;
 
@@ -574,8 +429,7 @@ const SantaAnimation = () => {
        * Slight Rotation
        */
 
-      const rotation =
-        Math.cos(progress * Math.PI * 4) * 3;
+      const rotation = Math.cos(progress * Math.PI * 4) * 3;
 
       /*
        * Update Santa Position
@@ -595,19 +449,13 @@ const SantaAnimation = () => {
        * Drop Gifts
        */
 
-      if (
-        santaX > 0 &&
-        santaX < width &&
-        elapsed - lastGiftTime >= 1.15
-      ) {
+      if (santaX > 0 && santaX < width && elapsed - lastGiftTime >= 1.15) {
         // Approximate gift release point
         // from Santa's sleigh.
 
-        const giftX =
-          santaX + SANTA_WIDTH * 0.27;
+        const giftX = santaX + SANTA_WIDTH * 0.27;
 
-        const giftY =
-          santaY + SANTA_WIDTH * 0.27;
+        const giftY = santaY + SANTA_WIDTH * 0.27;
 
         createGift(giftX, giftY);
 
@@ -647,10 +495,7 @@ const SantaAnimation = () => {
 
         // Fade near bottom
 
-        const alpha = Math.min(
-          1,
-          Math.max(0, (height + 30 - gift.y) / 100)
-        );
+        const alpha = Math.min(1, Math.max(0, (height + 30 - gift.y) / 100));
 
         ctx.globalAlpha = alpha;
 
@@ -659,22 +504,17 @@ const SantaAnimation = () => {
 
       ctx.globalAlpha = 1;
 
-      animationFrame =
-        requestAnimationFrame(animate);
+      animationFrame = requestAnimationFrame(animate);
     };
 
-    animationFrame =
-      requestAnimationFrame(animate);
+    animationFrame = requestAnimationFrame(animate);
 
     /* ================= CLEANUP ================= */
 
     return () => {
       cancelAnimationFrame(animationFrame);
 
-      window.removeEventListener(
-        "resize",
-        resize
-      );
+      window.removeEventListener("resize", resize);
     };
   }, []);
 
@@ -682,11 +522,7 @@ const SantaAnimation = () => {
     <>
       {/* Santa Flight */}
 
-      <div
-        ref={santaRef}
-        className="santa-flight"
-        aria-hidden="true"
-      >
+      <div ref={santaRef} className="santa-flight" aria-hidden="true">
         <SantaSleigh />
       </div>
 
@@ -842,29 +678,17 @@ const SnowfallEffect = () => {
         id: i,
         emoji: CHRISTMAS_ITEMS[i],
 
-        left:
-          i === 0
-            ? 50
-            : Math.random() * 100,
+        left: i === 0 ? 50 : Math.random() * 100,
 
-        duration:
-          i === 0
-            ? 14
-            : 12 + Math.random() * 10,
+        duration: i === 0 ? 14 : 12 + Math.random() * 10,
 
         delay: Math.random() * 15,
 
-        size:
-          i === 0
-            ? 42
-            : 20 + Math.random() * 12,
+        size: i === 0 ? 42 : 20 + Math.random() * 12,
 
-        sway:
-          i === 0
-            ? 5
-            : Math.random() * 60 - 30,
+        sway: i === 0 ? 5 : Math.random() * 60 - 30,
       })),
-    []
+    [],
   );
 
   return (

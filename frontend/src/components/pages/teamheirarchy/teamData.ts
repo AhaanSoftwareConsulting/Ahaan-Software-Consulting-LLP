@@ -71,12 +71,12 @@ export const teamMembers: TeamMember[] = [
       "Web Development",
     ],
 
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2",
+    image: "https://res.cloudinary.com/dwzox8zra/image/upload/v1796388583/Neha_z5uhw0.png",
 
-    fullImage: "https://images.unsplash.com/photo-1544005313-94ddf0286df2",
+    fullImage: "https://res.cloudinary.com/dwzox8zra/image/upload/v1796388583/NJ_jhbsfl.png",
 
     description:
-      "Vishal Jaiswal, Managing Director and Founder of Ahaan Software Consulting, is a visionary leader with a strong passion for technology and digital innovation. He focuses on helping businesses leverage innovative and scalable technology solutions to achieve their goals. Under his leadership, Ahaan Software Consulting continues to serve clients across diverse industries and markets. He believes in fostering innovation, collaboration, and continuous learning within the organization. His commitment to quality, client satisfaction, and long-term growth continues to drive the company's vision and success.",
+      "Neha Jaiswal, Director of Ahaan Software Consulting, is a dynamic leader with a strong background in business strategy and technology leadership. She is dedicated to driving innovation and delivering exceptional results for clients across various industries. Her expertise in MERN Stack development and web development ensures that the company stays at the forefront of technological advancement. Neha's commitment to excellence and client satisfaction continues to fuel the organization's growth and success.",
 
     parentId: null,
 
