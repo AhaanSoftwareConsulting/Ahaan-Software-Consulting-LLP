@@ -45,7 +45,11 @@ export const menuData: MenuItem[] = [
       {
         name: "Google Marketing",
         path: "/all-google-marketing",
-      }
+      },
+      {
+  name: "BPO Services",
+  path: "/bpo-contact-center-services",
+}
     ]
   },
   {
