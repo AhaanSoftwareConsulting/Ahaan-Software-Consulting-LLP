@@ -1,11 +1,8 @@
 import type { Icon } from "@phosphor-icons/react";
 import {
-  HeadsetIcon,
-  LightningIcon,
-  ClipboardTextIcon,
+
   UsersThreeIcon,
-  GlobeHemisphereWestIcon,
-  DatabaseIcon,
+  
   TargetIcon,
   CoinsIcon,
   ChartLineUpIcon,
@@ -46,7 +43,7 @@ export interface BpoService {
   slug: string;
   title: string;
   short: string;
-  icon: Icon;
+  image: string;
   overview: string;
   bullets: string[];
   note?: string;
@@ -56,9 +53,10 @@ export const bpoServices: BpoService[] = [
   {
     slug: "uk-voice-sales-telemarketing",
     title: "UK Voice Sales & Telemarketing",
+    image:
+      "https://images.unsplash.com/photo-1560264280-88b68371db39?w=900&q=85",
     short:
       "Outbound sales, customer acquisition and appointment setting for UK campaigns.",
-    icon: HeadsetIcon,
     overview:
       "We build dedicated project teams in India to run outbound voice campaigns for UK businesses, campaign owners and contact centres, working to your approved scripts, processes and quality standards.",
     bullets: [
@@ -71,12 +69,14 @@ export const bpoServices: BpoService[] = [
     ],
     note: "All outbound activity is undertaken under client instructions, using client-approved scripts and subject to applicable consent and data-protection requirements.",
   },
+
   {
     slug: "energy-campaign-support",
     title: "Energy Campaign Support",
+    image:
+      "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=900&q=85",
     short:
       "Customer acquisition, lead generation and enquiry handling for energy campaigns.",
-    icon: LightningIcon,
     overview:
       "We support energy-sector campaign owners with outbound engagement and enquiry handling, delivered by a dedicated team trained on your approved sales process.",
     bullets: [
@@ -88,12 +88,14 @@ export const bpoServices: BpoService[] = [
     ],
     note: "All activities are undertaken subject to client authorisation, applicable consent requirements and relevant industry regulations.",
   },
+
   {
     slug: "surveys-market-research",
     title: "Surveys & Market Research",
+    image:
+      "https://images.unsplash.com/photo-1556761175-b413da4baf72?w=900&q=85",
     short:
       "UK consumer surveys, telephone research and feedback collection.",
-    icon: ClipboardTextIcon,
     overview:
       "Our founder's background includes UK survey campaigns. We provide telephone-based research teams for consumer surveys, feedback collection and interviews, with data verification built in.",
     bullets: [
@@ -104,12 +106,14 @@ export const bpoServices: BpoService[] = [
       "Data verification and record validation",
     ],
   },
+
   {
     slug: "dedicated-customer-support",
     title: "Dedicated Customer Support",
+    image:
+      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=900&q=85",
     short:
       "Inbound support, enquiry management and retention assistance.",
-    icon: UsersThreeIcon,
     overview:
       "A dedicated support team that handles your customer communication by telephone and email, working to your procedures and reporting back on agreed measures.",
     bullets: [
@@ -120,12 +124,14 @@ export const bpoServices: BpoService[] = [
       "Ongoing customer communication",
     ],
   },
+
   {
     slug: "usa-outbound-sales",
     title: "USA Outbound Sales",
+    image:
+      "https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=900&q=85",
     short:
       "B2B outbound calling, lead generation and appointment setting.",
-    icon: GlobeHemisphereWestIcon,
     overview:
       "Outbound business-to-business calling teams for US prospects, focused on generating and qualifying leads and booking appointments for your sales team.",
     bullets: [
@@ -136,12 +142,14 @@ export const bpoServices: BpoService[] = [
       "Sales development support",
     ],
   },
+
   {
     slug: "back-office-data-processing",
     title: "Back-office & Data Processing",
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=900&q=85",
     short:
       "Data entry, record verification and administrative support.",
-    icon: DatabaseIcon,
     overview:
       "Reliable back-office support for record handling, verification and documentation, with reporting that fits into your existing workflow.",
     bullets: [

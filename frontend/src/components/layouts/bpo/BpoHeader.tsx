@@ -14,7 +14,6 @@ export const BpoHeader = () => {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
 
-  // Transparent at the top, solid + sticky feel after scrolling
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
@@ -22,7 +21,6 @@ export const BpoHeader = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu when the route changes
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -31,10 +29,8 @@ export const BpoHeader = () => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        solid
-          ? "border-b border-[#CE8827]/30 bg-[#0e0e0e]/95 shadow-[0_10px_30px_rgba(0,0,0,.45)] backdrop-blur"
-          : "border-b border-transparent bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 border-b border-[#CE8827]/30 bg-[#101010]/95 shadow-[0_10px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-all duration-300 ${
+        solid ? "bg-[#101010]/95" : "bg-[#101010]/90"
       }`}
     >
       <div
@@ -42,13 +38,20 @@ export const BpoHeader = () => {
           scrolled ? "h-16" : "h-20"
         }`}
       >
-        {/* Left: logo */}
+        {/* Logo */}
         <Link to={BPO_BASE} aria-label="Ahaan BPO home">
-          <img src={LOGO_DARK} alt="Ahaan Software Consulting" className="h-10 w-auto object-contain md:h-12" />
+          <img
+            src={LOGO_DARK}
+            alt="Ahaan Software Consulting"
+            className="h-10 w-auto object-contain md:h-12"
+          />
         </Link>
 
-        {/* Right: three links (desktop) */}
-        <nav className="hidden items-center gap-8 md:flex" aria-label="BPO navigation">
+        {/* Desktop Navigation */}
+        <nav
+          className="hidden items-center gap-8 md:flex"
+          aria-label="BPO navigation"
+        >
           {links.map((l) =>
             l.name === "Contact" ? (
               <NavLink
@@ -73,33 +76,38 @@ export const BpoHeader = () => {
               >
                 {l.name}
               </NavLink>
-            ),
+            )
           )}
         </nav>
 
-        {/* Mobile toggle */}
+        {/* Mobile Toggle */}
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          className="flex h-10 w-10 items-center justify-center text-white md:hidden"
+          className="flex h-10 w-10 items-center justify-center text-white transition-colors hover:text-[#E6B33C] md:hidden"
         >
           {open ? <XIcon size={28} /> : <ListIcon size={28} />}
         </button>
       </div>
 
-      {/* Mobile panel */}
+      {/* Mobile Navigation */}
       {open && (
-        <nav className="border-t border-white/10 bg-[#0e0e0e] md:hidden" aria-label="BPO mobile navigation">
+        <nav
+          className="border-t border-[#CE8827]/20 bg-[#101010] md:hidden"
+          aria-label="BPO mobile navigation"
+        >
           {links.map((l) => (
             <NavLink
               key={l.path}
               to={l.path}
               end={l.end}
               className={({ isActive }) =>
-                `block border-b border-white/5 px-6 py-4 text-[15px] ${
-                  isActive ? "bg-[#CE8827] font-semibold text-black" : "text-white"
+                `block border-b border-white/5 px-6 py-4 text-[15px] transition-colors ${
+                  isActive
+                    ? "bg-[#CE8827] font-semibold text-black"
+                    : "text-white hover:bg-white/5 hover:text-[#E6B33C]"
                 }`
               }
             >

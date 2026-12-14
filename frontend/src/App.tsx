@@ -87,7 +87,7 @@ function App() {
   return (
     <>
       <ScrollToTop />
-      <SnowfallEffect/>
+      {/* <SnowfallEffect/> */}
       
       {/* First Visit / Hard Refresh Loader */}
       <InitialPageLoader />
