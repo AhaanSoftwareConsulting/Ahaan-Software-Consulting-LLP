@@ -5,7 +5,7 @@ import "./App.css";
 
 import { AllRoutes } from "./routes/AllRoutes";
 import { PageLoader } from "./components/loader/PageLoader";
-import SnowfallEffect from "./components/theme/SnowfallEffect";
+// import SnowfallEffect from "./components/theme/SnowfallEffect";
 
 // 1. Heavy Non-Critical Widgets Lazy Load
 const CallHippoWidget = lazy(() => import("./components/callhippowiget/CallHippoWidget"));
