@@ -1,45 +1,93 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ListIcon, XIcon } from "@phosphor-icons/react";
-import { BPO_BASE, LOGO_DARK } from "../../pages/bpo/data/bpoData";
 
-const links = [
-  { name: "BPO & Services", path: BPO_BASE, end: true },
-  { name: "All Services", path: `${BPO_BASE}/services`, end: false },
-  { name: "Contact", path: `${BPO_BASE}/contact`, end: false },
-];
+import {
+  ListIcon,
+  XIcon,
+  CaretDownIcon,
+  ArrowUpRightIcon,
+  ArrowRightIcon,
+} from "@phosphor-icons/react";
+
+import {
+  BPO_BASE,
+  LOGO_DARK,
+  bpoServices,
+} from "../../pages/bpo/data/bpoData";
+
+type BpoService = (typeof bpoServices)[number];
 
 export const BpoHeader = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+
+  const [activeService, setActiveService] = useState<BpoService | null>(
+    bpoServices[0] ?? null
+  );
+
   const { pathname } = useLocation();
 
+  // Header Scroll Effect
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+
     onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+
+    window.addEventListener("scroll", onScroll, {
+      passive: true,
+    });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close Navigation After Route Change
   useEffect(() => {
     setOpen(false);
+    setServicesOpen(false);
   }, [pathname]);
 
-  const solid = scrolled || open;
+  // Keep Preview Service Updated
+  useEffect(() => {
+    if (bpoServices.length === 0) {
+      setActiveService(null);
+      return;
+    }
+
+    setActiveService((current) => {
+      return (
+        bpoServices.find((service) => service.slug === current?.slug) ??
+        bpoServices[0]
+      );
+    });
+  }, []);
+
+  // Close All Menus
+  const closeMenus = () => {
+    setOpen(false);
+    setServicesOpen(false);
+  };
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b border-[#CE8827]/30 bg-[#101010]/95 shadow-[0_10px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl transition-all duration-300 ${
-        solid ? "bg-[#101010]/95" : "bg-[#101010]/90"
-      }`}
-    >
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-[#CE8827]/30 bg-[#101010]/95 shadow-[0_10px_30px_rgba(0,0,0,0.25)] backdrop-blur-xl">
+
+      {/* ================= HEADER ================= */}
+
       <div
         className={`mx-auto flex max-w-[1600px] items-center justify-between px-4 transition-all duration-300 lg:px-6 2xl:px-10 ${
           scrolled ? "h-16" : "h-20"
         }`}
       >
         {/* Logo */}
-        <Link to={BPO_BASE} aria-label="Ahaan BPO home">
+
+        <Link
+          to={BPO_BASE}
+          onClick={closeMenus}
+          aria-label="Ahaan Software Consulting Home"
+          className="shrink-0"
+        >
           <img
             src={LOGO_DARK}
             alt="Ahaan Software Consulting"
@@ -47,75 +95,438 @@ export const BpoHeader = () => {
           />
         </Link>
 
-        {/* Desktop Navigation */}
+        {/* ================= DESKTOP NAVIGATION ================= */}
+
         <nav
-          className="hidden items-center gap-8 md:flex"
-          aria-label="BPO navigation"
+          className="hidden items-center gap-6 lg:flex xl:gap-8"
+          aria-label="BPO Navigation"
         >
-          {links.map((l) =>
-            l.name === "Contact" ? (
-              <NavLink
-                key={l.path}
-                to={l.path}
-                className="shine-btn relative overflow-hidden bg-gradient-to-r from-[#C48A18] to-[#E6B33C] px-6 py-2.5 text-sm font-semibold text-black transition hover:-translate-y-0.5"
-              >
-                {l.name}
-              </NavLink>
-            ) : (
-              <NavLink
-                key={l.path}
-                to={l.path}
-                end={l.end}
-                className={({ isActive }) =>
-                  `relative py-2 text-[15px] font-medium transition-colors after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:bg-[#CE8827] after:transition-all after:duration-300 ${
-                    isActive
-                      ? "text-[#E6B33C] after:w-full"
-                      : "text-white after:w-0 hover:text-[#E6B33C] hover:after:w-full"
-                  }`
-                }
-              >
-                {l.name}
-              </NavLink>
-            )
-          )}
+          {/* Home */}
+
+          <NavLink
+            to={BPO_BASE}
+            end
+            className={({ isActive }) =>
+              `relative py-2 text-sm font-semibold transition-colors xl:text-[15px] after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-[#CE8827] after:transition-all after:duration-300 ${
+                isActive
+                  ? "text-[#E6B33C] after:w-full"
+                  : "text-white after:w-0 hover:text-[#E6B33C] hover:after:w-full"
+              }`
+            }
+          >
+            BPO & Services
+          </NavLink>
+
+          {/* ================= MEGA MENU ================= */}
+
+          <div
+            className="group relative"
+            onMouseEnter={() => setServicesOpen(true)}
+            onMouseLeave={() => setServicesOpen(false)}
+            onFocusCapture={() => setServicesOpen(true)}
+            onBlurCapture={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) {
+                setServicesOpen(false);
+              }
+            }}
+          >
+            {/* Dropdown Trigger */}
+
+            <NavLink
+              to={`${BPO_BASE}/services`}
+              className={({ isActive }) =>
+                `relative flex items-center gap-2 py-2 text-sm font-semibold transition-colors xl:text-[15px] ${
+                  isActive
+                    ? "text-[#E6B33C]"
+                    : "text-white hover:text-[#E6B33C]"
+                }`
+              }
+            >
+              All Services
+
+              <CaretDownIcon
+                size={16}
+                weight="bold"
+                className={`transition-transform duration-300 ${
+                  servicesOpen ? "rotate-180" : ""
+                }`}
+              />
+            </NavLink>
+
+            {/* Mega Menu Panel */}
+
+            <div
+              className={`absolute right-0 top-full z-50 w-[min(1050px,calc(100vw-32px))] pt-5 transition-all duration-300 ${
+                servicesOpen
+                  ? "visible translate-y-0 opacity-100"
+                  : "invisible translate-y-3 opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden rounded-2xl border border-[#CE8827]/30 bg-[#121212] shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
+
+                {/* Main Mega Menu Content */}
+
+                <div className="grid grid-cols-1 gap-5 p-5 lg:grid-cols-[1fr_270px] lg:gap-6 lg:p-6">
+
+                  {/* LEFT SIDE - SERVICES */}
+
+                  <div className="min-w-0">
+
+                    {/* Heading */}
+
+                    <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
+
+                      <div>
+                        <span className="text-[11px] font-bold uppercase tracking-[2px] text-[#E6B33C]">
+                          What We Offer
+                        </span>
+
+                        <h3 className="mt-1 text-xl font-bold text-white">
+                          Our BPO Services
+                        </h3>
+                      </div>
+
+                      <span className="rounded-full border border-[#CE8827]/30 bg-[#CE8827]/10 px-3 py-1.5 text-xs font-semibold text-[#E6B33C]">
+                        {bpoServices.length} Services
+                      </span>
+
+                    </div>
+
+                    {/* 3 Column Service Grid */}
+
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+
+                      {bpoServices.map((service) => {
+
+                        const isActive =
+                          activeService?.slug === service.slug;
+
+                        return (
+                          <Link
+                            key={service.slug}
+                            to={`${BPO_BASE}/services/${service.slug}`}
+                            onMouseEnter={() =>
+                              setActiveService(service)
+                            }
+                            onFocus={() =>
+                              setActiveService(service)
+                            }
+                            onClick={closeMenus}
+                            className={`group/service flex min-h-[68px] items-center gap-3 rounded-xl border px-3 py-3 transition-all duration-300 ${
+                              isActive
+                                ? "border-[#CE8827]/60 bg-[#CE8827]/10"
+                                : "border-transparent bg-white/[0.025] hover:border-[#CE8827]/30 hover:bg-[#CE8827]/10"
+                            }`}
+                          >
+
+                            {/* Arrow Icon */}
+
+                            <span
+                              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-all duration-300 ${
+                                isActive
+                                  ? "bg-gradient-to-r from-[#C48A18] to-[#E6B33C] text-black"
+                                  : "bg-white/5 text-gray-300 group-hover/service:bg-[#CE8827] group-hover/service:text-black"
+                              }`}
+                            >
+                              <ArrowRightIcon
+                                size={19}
+                                weight="bold"
+                              />
+                            </span>
+
+                            {/* Service Name */}
+
+                            <div className="min-w-0 flex-1">
+
+                              <h4
+                                className={`text-[13px] font-semibold leading-snug transition-colors ${
+                                  isActive
+                                    ? "text-[#E6B33C]"
+                                    : "text-gray-200 group-hover/service:text-[#E6B33C]"
+                                }`}
+                              >
+                                {service.title}
+                              </h4>
+
+                              <p className="mt-1 line-clamp-1 text-[10px] text-gray-500">
+                                BPO & Outsourcing Solutions
+                              </p>
+
+                            </div>
+
+                            {/* Hover Arrow */}
+
+                            <ArrowUpRightIcon
+                              size={15}
+                              className={`shrink-0 transition-all duration-300 ${
+                                isActive
+                                  ? "text-[#E6B33C] opacity-100"
+                                  : "text-[#E6B33C] opacity-0 group-hover/service:opacity-100"
+                              }`}
+                            />
+
+                          </Link>
+                        );
+                      })}
+
+                    </div>
+
+                  </div>
+
+                  {/* RIGHT SIDE - IMAGE PREVIEW */}
+
+                  <aside className="flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#1A1A1A]">
+
+                    {activeService && (
+                      <>
+
+                        {/* Preview Heading */}
+
+                        <div className="px-4 pb-3 pt-4">
+
+                          <span className="text-[10px] font-semibold uppercase tracking-[1.5px] text-[#E6B33C]">
+                            Explore Services
+                          </span>
+
+                          <h3 className="mt-1 line-clamp-2 text-base font-bold text-white">
+                            {activeService.title}
+                          </h3>
+
+                        </div>
+
+                        {/* Preview Image */}
+
+                        <div className="relative mx-4 h-40 overflow-hidden rounded-lg sm:h-48 lg:h-40">
+
+                          <img
+                            key={activeService.slug}
+                            src={activeService.image}
+                            alt={activeService.title}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                          />
+
+                          {/* Image Overlay */}
+
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+
+                          {/* Image Label */}
+
+                          <div className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+                            Ahaan BPO Solutions
+                          </div>
+
+                        </div>
+
+                        {/* Description */}
+
+                        <div className="flex flex-1 flex-col px-4 pb-4 pt-3">
+
+                          <p className="line-clamp-3 text-xs leading-relaxed text-gray-400">
+                            {activeService.short}
+                          </p>
+
+                          <Link
+                            to={`${BPO_BASE}/services/${activeService.slug}`}
+                            onClick={closeMenus}
+                            className="mt-auto inline-flex items-center gap-2 pt-4 text-xs font-bold text-[#E6B33C] transition-all hover:gap-3"
+                          >
+                            Explore This Service
+
+                            <ArrowUpRightIcon
+                              size={16}
+                              weight="bold"
+                            />
+                          </Link>
+
+                        </div>
+
+                      </>
+                    )}
+
+                  </aside>
+
+                </div>
+
+                {/* BOTTOM CTA BAR */}
+
+                <div className="flex flex-col gap-3 border-t border-white/10 bg-black/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+
+                  <div>
+                    <h4 className="text-sm font-bold text-white">
+                      Need Custom BPO Solutions?
+                    </h4>
+
+                    <p className="mt-1 text-xs text-gray-400">
+                      Build dedicated teams with Ahaan Software Consulting.
+                    </p>
+                  </div>
+
+                  <Link
+                    to={`${BPO_BASE}/services`}
+                    onClick={closeMenus}
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#C48A18] to-[#E6B33C] px-6 py-3 text-xs font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_5px_20px_rgba(230,179,60,0.2)]"
+                  >
+                    Explore All Services
+
+                    <ArrowUpRightIcon
+                      size={17}
+                      weight="bold"
+                    />
+                  </Link>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          {/* Contact */}
+
+          <NavLink
+            to={`${BPO_BASE}/contact`}
+            className="shine-btn relative overflow-hidden rounded-full bg-gradient-to-r from-[#C48A18] to-[#E6B33C] px-7 py-3 text-sm font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_5px_20px_rgba(230,179,60,0.25)]"
+          >
+            CONTACT
+          </NavLink>
+
         </nav>
 
-        {/* Mobile Toggle */}
+        {/* ================= MOBILE TOGGLE ================= */}
+
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
-          className="flex h-10 w-10 items-center justify-center text-white transition-colors hover:text-[#E6B33C] md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-lg text-white transition-colors hover:text-[#E6B33C] lg:hidden"
         >
-          {open ? <XIcon size={28} /> : <ListIcon size={28} />}
+          {open ? (
+            <XIcon size={28} />
+          ) : (
+            <ListIcon size={28} />
+          )}
         </button>
+
       </div>
 
-      {/* Mobile Navigation */}
-      {open && (
+      {/* ================= MOBILE NAVIGATION ================= */}
+
+      <div
+        className={`overflow-hidden border-t border-[#CE8827]/20 bg-[#101010] transition-all duration-300 lg:hidden ${
+          open
+            ? "max-h-[85vh] overflow-y-auto opacity-100"
+            : "max-h-0 opacity-0"
+        }`}
+      >
+
         <nav
-          className="border-t border-[#CE8827]/20 bg-[#101010] md:hidden"
-          aria-label="BPO mobile navigation"
+          className="mx-auto max-w-[1600px] px-4 py-3"
+          aria-label="Mobile BPO Navigation"
         >
-          {links.map((l) => (
-            <NavLink
-              key={l.path}
-              to={l.path}
-              end={l.end}
-              className={({ isActive }) =>
-                `block border-b border-white/5 px-6 py-4 text-[15px] transition-colors ${
-                  isActive
-                    ? "bg-[#CE8827] font-semibold text-black"
-                    : "text-white hover:bg-white/5 hover:text-[#E6B33C]"
-                }`
-              }
+
+          {/* BPO Home */}
+
+          <NavLink
+            to={BPO_BASE}
+            end
+            onClick={closeMenus}
+            className={({ isActive }) =>
+              `block rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
+                isActive
+                  ? "bg-[#CE8827]/10 text-[#E6B33C]"
+                  : "text-white hover:bg-white/5 hover:text-[#E6B33C]"
+              }`
+            }
+          >
+            BPO & Services
+          </NavLink>
+
+          {/* All Services */}
+
+          <div className="mt-1">
+
+            <div className="flex items-center justify-between rounded-lg px-4 py-3">
+
+              <Link
+                to={`${BPO_BASE}/services`}
+                onClick={closeMenus}
+                className="text-sm font-medium text-white transition-colors hover:text-[#E6B33C]"
+              >
+                All Services
+              </Link>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setServicesOpen((v) => !v)
+                }
+                aria-label="Toggle services submenu"
+                aria-expanded={servicesOpen}
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-[#E6B33C] transition-colors hover:bg-[#CE8827]/10"
+              >
+                <CaretDownIcon
+                  size={19}
+                  weight="bold"
+                  className={`transition-transform duration-300 ${
+                    servicesOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+            </div>
+
+            {/* Mobile Services Accordion */}
+
+            <div
+              className={`overflow-hidden transition-all duration-300 ${
+                servicesOpen
+                  ? "max-h-[65vh] overflow-y-auto opacity-100"
+                  : "max-h-0 opacity-0"
+              }`}
             >
-              {l.name}
-            </NavLink>
-          ))}
+
+              <div className="ml-4 space-y-1 border-l border-[#CE8827]/30 py-2 pl-3">
+
+                {bpoServices.map((service) => (
+
+                  <NavLink
+                    key={service.slug}
+                    to={`${BPO_BASE}/services/${service.slug}`}
+                    onClick={closeMenus}
+                    className={({ isActive }) =>
+                      `block rounded-lg px-4 py-3 text-sm transition-colors ${
+                        isActive
+                          ? "bg-[#CE8827]/10 font-semibold text-[#E6B33C]"
+                          : "text-gray-400 hover:bg-white/5 hover:text-[#E6B33C]"
+                      }`
+                    }
+                  >
+                    {service.title}
+                  </NavLink>
+
+                ))}
+
+              </div>
+
+            </div>
+
+          </div>
+
+          {/* Contact */}
+
+          <NavLink
+            to={`${BPO_BASE}/contact`}
+            onClick={closeMenus}
+            className="mt-3 block rounded-full bg-gradient-to-r from-[#C48A18] to-[#E6B33C] px-5 py-3 text-center text-sm font-bold text-black transition-all hover:brightness-110"
+          >
+            CONTACT
+          </NavLink>
+
         </nav>
-      )}
+
+      </div>
+
     </header>
   );
 };

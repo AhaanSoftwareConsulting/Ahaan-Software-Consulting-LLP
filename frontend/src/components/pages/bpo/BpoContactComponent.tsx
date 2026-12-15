@@ -136,7 +136,7 @@ export const BpoContactComponent = () => {
               href={CALENDLY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-9 inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#C9A45A] to-[#E9D49E] px-7 py-3.5 font-semibold text-[#30230B] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              className="shine-btn mt-9 inline-flex items-center justify-center rounded-lg bg-gradient-to-r from-[#C88F1D] to-[#E3AF39] px-7 py-3.5 font-semibold text-[#30230B] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               Book a Discovery Call
             </a>
