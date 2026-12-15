@@ -54,6 +54,9 @@ const InitialPageLoader = () => {
 function App() {
   const [showWidgets, setShowWidgets] = useState(false);
 
+  const location = useLocation();
+  const isBpoRoute = location.pathname.startsWith("/bpo-contact-center-services");
+
   // 2. Non-blocking Visitor Tracking
   useEffect(() => {
     const alreadyTracked = localStorage.getItem("visit_tracked");
@@ -102,7 +105,7 @@ function App() {
         <Suspense fallback={null}>
           <CallHippoWidget />
           <WhatsAppChat />
-          <AhaanChat />
+          {!isBpoRoute && <AhaanChat />}
         </Suspense>
       )}
 
