@@ -64,7 +64,7 @@ export const BpoContactComponent = () => {
 
               {/* Address */}
               <li className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E9D49E] to-[#D9B86D] text-[#493716]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#C88F1D] to-[#E3AF39] text-[#000]">
                   <MapPinIcon size={24} weight="fill" />
                 </div>
 
@@ -82,7 +82,7 @@ export const BpoContactComponent = () => {
 
               {/* Phone */}
               <li className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E9D49E] to-[#D9B86D] text-[#493716]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#C88F1D] to-[#E3AF39] text-[#000]">
                   <PhoneCallIcon size={24} weight="fill" />
                 </div>
 
@@ -111,7 +111,7 @@ export const BpoContactComponent = () => {
 
               {/* Email */}
               <li className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#E9D49E] to-[#D9B86D] text-[#493716]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-[#C88F1D] to-[#E3AF39] text-[#000]">
                   <EnvelopeSimpleIcon size={24} weight="fill" />
                 </div>
 

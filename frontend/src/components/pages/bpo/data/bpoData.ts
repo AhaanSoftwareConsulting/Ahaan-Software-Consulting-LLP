@@ -70,8 +70,6 @@ export const bpoServices: BpoService[] = [
     note: "All outbound activity is undertaken under client instructions, using client-approved scripts and subject to applicable consent and data-protection requirements.",
   },
 
-  
-
   {
     slug: "energy-campaign-support",
     title: "Energy Campaign Support",

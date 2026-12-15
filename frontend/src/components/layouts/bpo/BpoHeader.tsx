@@ -43,28 +43,38 @@ export const BpoHeader = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close Navigation After Route Change
+  // Close Menus After Navigation
   useEffect(() => {
     setOpen(false);
     setServicesOpen(false);
+
+    // Show current service in preview when navigating
+    const currentService = bpoServices.find((service) =>
+      pathname.endsWith(`/services/${service.slug}`)
+    );
+
+    if (currentService) {
+      setActiveService(currentService);
+    }
   }, [pathname]);
 
-  // Keep Preview Service Updated
+  // Update Active Service If Data Changes
   useEffect(() => {
-    if (bpoServices.length === 0) {
-      setActiveService(null);
+    if (!activeService) {
+      setActiveService(bpoServices[0] ?? null);
       return;
     }
 
-    setActiveService((current) => {
-      return (
-        bpoServices.find((service) => service.slug === current?.slug) ??
-        bpoServices[0]
-      );
-    });
-  }, []);
+    const exists = bpoServices.find(
+      (service) => service.slug === activeService.slug
+    );
 
-  // Close All Menus
+    if (!exists) {
+      setActiveService(bpoServices[0] ?? null);
+    }
+  }, [activeService]);
+
+  // Close Navigation
   const closeMenus = () => {
     setOpen(false);
     setServicesOpen(false);
@@ -101,7 +111,7 @@ export const BpoHeader = () => {
           className="hidden items-center gap-6 lg:flex xl:gap-8"
           aria-label="BPO Navigation"
         >
-          {/* Home */}
+          {/* BPO Home */}
 
           <NavLink
             to={BPO_BASE}
@@ -156,7 +166,7 @@ export const BpoHeader = () => {
             {/* Mega Menu Panel */}
 
             <div
-              className={`absolute right-0 top-full z-50 w-[min(1050px,calc(100vw-32px))] pt-5 transition-all duration-300 ${
+              className={`absolute right-0 top-full z-50 w-[min(1250px,calc(100vw-32px))] pt-4 transition-all duration-300 ${
                 servicesOpen
                   ? "visible translate-y-0 opacity-100"
                   : "invisible translate-y-3 opacity-0"
@@ -164,24 +174,24 @@ export const BpoHeader = () => {
             >
               <div className="overflow-hidden rounded-2xl border border-[#CE8827]/30 bg-[#121212] shadow-[0_25px_70px_rgba(0,0,0,0.65)]">
 
-                {/* Main Mega Menu Content */}
+                {/* MAIN CONTENT */}
 
-                <div className="grid grid-cols-1 gap-5 p-5 lg:grid-cols-[1fr_270px] lg:gap-6 lg:p-6">
+                <div className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-5 lg:p-5">
 
-                  {/* LEFT SIDE - SERVICES */}
+                  {/* LEFT SIDE */}
 
                   <div className="min-w-0">
 
                     {/* Heading */}
 
-                    <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
+                    <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
 
                       <div>
                         <span className="text-[11px] font-bold uppercase tracking-[2px] text-[#E6B33C]">
                           What We Offer
                         </span>
 
-                        <h3 className="mt-1 text-xl font-bold text-white">
+                        <h3 className="mt-1 text-lg font-bold text-white md:text-xl">
                           Our BPO Services
                         </h3>
                       </div>
@@ -192,12 +202,11 @@ export const BpoHeader = () => {
 
                     </div>
 
-                    {/* 3 Column Service Grid */}
+                    {/* 3 Column Services Grid */}
 
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
 
                       {bpoServices.map((service) => {
-
                         const isActive =
                           activeService?.slug === service.slug;
 
@@ -212,13 +221,12 @@ export const BpoHeader = () => {
                               setActiveService(service)
                             }
                             onClick={closeMenus}
-                            className={`group/service flex min-h-[68px] items-center gap-3 rounded-xl border px-3 py-3 transition-all duration-300 ${
+                            className={`group/service flex min-h-[58px] items-center gap-2.5 rounded-xl border px-3 py-2 transition-all duration-300 ${
                               isActive
                                 ? "border-[#CE8827]/60 bg-[#CE8827]/10"
                                 : "border-transparent bg-white/[0.025] hover:border-[#CE8827]/30 hover:bg-[#CE8827]/10"
                             }`}
                           >
-
                             {/* Arrow Icon */}
 
                             <span
@@ -229,7 +237,7 @@ export const BpoHeader = () => {
                               }`}
                             >
                               <ArrowRightIcon
-                                size={19}
+                                size={18}
                                 weight="bold"
                               />
                             </span>
@@ -239,7 +247,7 @@ export const BpoHeader = () => {
                             <div className="min-w-0 flex-1">
 
                               <h4
-                                className={`text-[13px] font-semibold leading-snug transition-colors ${
+                                className={`text-[12px] font-semibold leading-snug transition-colors sm:text-[13px] ${
                                   isActive
                                     ? "text-[#E6B33C]"
                                     : "text-gray-200 group-hover/service:text-[#E6B33C]"
@@ -282,13 +290,13 @@ export const BpoHeader = () => {
 
                         {/* Preview Heading */}
 
-                        <div className="px-4 pb-3 pt-4">
+                        <div className="px-4 pb-2 pt-3">
 
                           <span className="text-[10px] font-semibold uppercase tracking-[1.5px] text-[#E6B33C]">
                             Explore Services
                           </span>
 
-                          <h3 className="mt-1 line-clamp-2 text-base font-bold text-white">
+                          <h3 className="mt-1 line-clamp-2 text-base font-bold leading-snug text-white">
                             {activeService.title}
                           </h3>
 
@@ -296,7 +304,7 @@ export const BpoHeader = () => {
 
                         {/* Preview Image */}
 
-                        <div className="relative mx-4 h-40 overflow-hidden rounded-lg sm:h-48 lg:h-40">
+                        <div className="relative mx-4 h-32 overflow-hidden rounded-lg sm:h-36 lg:h-32">
 
                           <img
                             key={activeService.slug}
@@ -312,7 +320,7 @@ export const BpoHeader = () => {
 
                           {/* Image Label */}
 
-                          <div className="absolute bottom-3 left-3 rounded-full border border-white/20 bg-black/50 px-3 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
+                          <div className="absolute bottom-2 left-2 rounded-full border border-white/20 bg-black/60 px-3 py-1 text-[10px] font-semibold text-white backdrop-blur-md">
                             Ahaan BPO Solutions
                           </div>
 
@@ -320,16 +328,16 @@ export const BpoHeader = () => {
 
                         {/* Description */}
 
-                        <div className="flex flex-1 flex-col px-4 pb-4 pt-3">
+                        <div className="flex flex-1 flex-col px-4 pb-3 pt-2">
 
-                          <p className="line-clamp-3 text-xs leading-relaxed text-gray-400">
+                          <p className="line-clamp-2 text-xs leading-relaxed text-gray-400">
                             {activeService.short}
                           </p>
 
                           <Link
                             to={`${BPO_BASE}/services/${activeService.slug}`}
                             onClick={closeMenus}
-                            className="mt-auto inline-flex items-center gap-2 pt-4 text-xs font-bold text-[#E6B33C] transition-all hover:gap-3"
+                            className="mt-auto inline-flex items-center gap-2 pt-3 text-xs font-bold text-[#E6B33C] transition-all hover:gap-3"
                           >
                             Explore This Service
 
@@ -348,16 +356,16 @@ export const BpoHeader = () => {
 
                 </div>
 
-                {/* BOTTOM CTA BAR */}
+                {/* ================= BOTTOM CTA ================= */}
 
-                <div className="flex flex-col gap-3 border-t border-white/10 bg-black/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <div className="flex flex-col gap-2 border-t border-white/10 bg-black/40 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
 
                   <div>
                     <h4 className="text-sm font-bold text-white">
                       Need Custom BPO Solutions?
                     </h4>
 
-                    <p className="mt-1 text-xs text-gray-400">
+                    <p className="mt-0.5 text-xs text-gray-400">
                       Build dedicated teams with Ahaan Software Consulting.
                     </p>
                   </div>
@@ -365,7 +373,7 @@ export const BpoHeader = () => {
                   <Link
                     to={`${BPO_BASE}/services`}
                     onClick={closeMenus}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#C48A18] to-[#E6B33C] px-6 py-3 text-xs font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_5px_20px_rgba(230,179,60,0.2)]"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#C48A18] to-[#E6B33C] px-6 py-2.5 text-xs font-bold text-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_5px_20px_rgba(230,179,60,0.2)]"
                   >
                     Explore All Services
 
@@ -381,7 +389,7 @@ export const BpoHeader = () => {
             </div>
           </div>
 
-          {/* Contact */}
+          {/* CONTACT */}
 
           <NavLink
             to={`${BPO_BASE}/contact`}
@@ -419,7 +427,6 @@ export const BpoHeader = () => {
             : "max-h-0 opacity-0"
         }`}
       >
-
         <nav
           className="mx-auto max-w-[1600px] px-4 py-3"
           aria-label="Mobile BPO Navigation"
@@ -485,7 +492,6 @@ export const BpoHeader = () => {
                   : "max-h-0 opacity-0"
               }`}
             >
-
               <div className="ml-4 space-y-1 border-l border-[#CE8827]/30 py-2 pl-3">
 
                 {bpoServices.map((service) => (
@@ -508,7 +514,6 @@ export const BpoHeader = () => {
                 ))}
 
               </div>
-
             </div>
 
           </div>
@@ -524,7 +529,6 @@ export const BpoHeader = () => {
           </NavLink>
 
         </nav>
-
       </div>
 
     </header>
