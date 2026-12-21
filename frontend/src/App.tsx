@@ -5,7 +5,7 @@ import "./App.css";
 
 import { AllRoutes } from "./routes/AllRoutes";
 import { PageLoader } from "./components/loader/PageLoader";
-import SnowfallEffect from "./components/theme/SnowfallEffect";
+// import SnowfallEffect from "./components/theme/SnowfallEffect";
 
 // 1. Heavy Non-Critical Widgets Lazy Load
 const CallHippoWidget = lazy(() => import("./components/callhippowiget/CallHippoWidget"));
@@ -54,6 +54,9 @@ const InitialPageLoader = () => {
 function App() {
   const [showWidgets, setShowWidgets] = useState(false);
 
+  const location = useLocation();
+  const isBpoRoute = location.pathname.startsWith("/bpo-contact-center-services");
+
   // 2. Non-blocking Visitor Tracking
   useEffect(() => {
     const alreadyTracked = localStorage.getItem("visit_tracked");
@@ -87,7 +90,7 @@ function App() {
   return (
     <>
       <ScrollToTop />
-      <SnowfallEffect/>
+      {/* <SnowfallEffect/> */}
       
       {/* First Visit / Hard Refresh Loader */}
       <InitialPageLoader />
@@ -102,7 +105,7 @@ function App() {
         <Suspense fallback={null}>
           <CallHippoWidget />
           <WhatsAppChat />
-          <AhaanChat />
+          {!isBpoRoute && <AhaanChat />}
         </Suspense>
       )}
 
