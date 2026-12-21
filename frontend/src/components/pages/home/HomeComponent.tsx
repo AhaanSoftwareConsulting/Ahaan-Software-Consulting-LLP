@@ -12,7 +12,8 @@ import { AboutCompany } from "./components/AboutCompany";
 import { Connection } from "./components/Connection";
 import { SEO } from "../../seo/SEO";
 import { HomeFaq } from "./components/HomeFaq";
- 
+import { BpoTeaser } from "./components/BpoTeaser";
+
 export const HomeComponent = () => {
   return (
     <div>
@@ -31,9 +32,10 @@ export const HomeComponent = () => {
       <CaseStudies />
       <OurProcess />
       <Testimonials />
-      <OurClients />
       <TotalProject />
-      
+      <OurClients />
+      <BpoTeaser />
+
       <HomeFaq slug="home-faq" />
     </div>
   );

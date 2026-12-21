@@ -21,7 +21,7 @@ export const menuData: MenuItem[] = [
   {
     name: "IT Services",
     path: "/service",
-     submenu: [
+    submenu: [
       {
         name: "UI/UX Design",
         path: "/all-design",
@@ -45,9 +45,10 @@ export const menuData: MenuItem[] = [
       {
         name: "Google Marketing",
         path: "/all-google-marketing",
-      }
-    ]
+      },
+    ],
   },
+
   {
     name: "Case Studies",
     path: "/case-study",
@@ -113,5 +114,10 @@ export const menuData: MenuItem[] = [
   {
     name: "Contact",
     path: "/contact-us",
+  },
+
+  {
+    name: "BPO Services",
+    path: "/bpo-contact-center-services",
   },
 ];

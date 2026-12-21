@@ -141,6 +141,21 @@ const NotFoundComponent = lazy(() =>
     default: module.NotFoundComponent,
   })),
 );
+const BpoLayout = lazy(() =>
+  import("../components/layouts/bpo/BpoLayout").then((m) => ({ default: m.BpoLayout })),
+);
+const BpoHomeComponent = lazy(() =>
+  import("../components/pages/bpo/BpoHomeComponent").then((m) => ({ default: m.BpoHomeComponent })),
+);
+const BpoAllServicesComponent = lazy(() =>
+  import("../components/pages/bpo/BpoAllServicesComponent").then((m) => ({ default: m.BpoAllServicesComponent })),
+);
+const BpoServiceDetails = lazy(() =>
+  import("../components/pages/bpo/BpoServiceDetails").then((m) => ({ default: m.BpoServiceDetails })),
+);
+const BpoContactComponent = lazy(() =>
+  import("../components/pages/bpo/BpoContactComponent").then((m) => ({ default: m.BpoContactComponent })),
+);
 
 export const AllRoutes = () => {
   return (
@@ -194,7 +209,15 @@ export const AllRoutes = () => {
           <Route path="/team/:uniqueId" element={<TeamDetails />} />
 
           <Route path="*" element={<NotFoundComponent />} />
+          
         </Route>
+        <Route path="/bpo-contact-center-services" element={<BpoLayout />}>
+  <Route index element={<BpoHomeComponent />} />
+  <Route path="services" element={<BpoAllServicesComponent />} />
+  <Route path="services/:slug" element={<BpoServiceDetails />} />
+  <Route path="contact" element={<BpoContactComponent />} />
+  <Route path="*" element={<NotFoundComponent />} />
+</Route>
       </Routes>
     </Suspense>
   );
