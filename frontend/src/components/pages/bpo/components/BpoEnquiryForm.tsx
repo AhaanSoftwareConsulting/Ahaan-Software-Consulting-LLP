@@ -1,8 +1,9 @@
+
 import { useState } from "react";
 import { toast } from "react-toastify";
 
 import {
-  BPO_EMAIL,
+
   campaignOptions,
   engagementOptions,
   marketOptions,
@@ -31,27 +32,33 @@ const field =
 const label =
   "mb-2 block text-sm font-medium text-[#514735]";
 
+
 export const BpoEnquiryForm = () => {
   const [form, setForm] = useState<FormState>(initial);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const set =
     (key: keyof FormState) =>
-    (
-      e: React.ChangeEvent<
-        HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-      >
-    ) =>
-      setForm((f) => ({ ...f, [key]: e.target.value }));
+      (
+        e: React.ChangeEvent<
+          HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+        >
+      ) =>
+        setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (isSubmitting) return;
+
+    // Honeypot spam protection
     if (form.website) return;
 
+    // Required field validation
     if (
       !form.name.trim() ||
       !form.company.trim() ||
-      !form.email.includes("@")
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
     ) {
       toast.error(
         "Please enter your name, company and a valid business email."
@@ -59,36 +66,100 @@ export const BpoEnquiryForm = () => {
       return;
     }
 
+    // Privacy consent validation
     if (!form.consent) {
       toast.error("Please accept the privacy consent to continue.");
       return;
     }
 
-    // Mailto fallback
-    const body = [
-      `Name: ${form.name}`,
-      `Company: ${form.company}`,
-      `Email: ${form.email}`,
-      `Target market: ${form.market}`,
-      `Campaign type: ${form.campaign}`,
-      `Expected team size: ${form.teamSize}`,
-      `Preferred engagement: ${form.engagement}`,
-      "",
-      form.details,
-    ].join("\n");
+    setIsSubmitting(true);
 
-    window.location.href = `mailto:${BPO_EMAIL}?subject=${encodeURIComponent(
-      `BPO enquiry - ${form.company}`
-    )}&body=${encodeURIComponent(body)}`;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
 
-    toast.info("Opening your email app to send the enquiry.");
+    try {
+      const response = await fetch(
+        `https://formsubmit.co/vishal@ahaansoftware.com`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          signal: controller.signal,
+          body: JSON.stringify({
+            name: form.name.trim(),
+            company: form.company.trim(),
+            email: form.email.trim(),
+            market: form.market,
+            campaign: form.campaign,
+            teamSize: form.teamSize,
+            engagement: form.engagement,
+            details: form.details,
+            consent: "Accepted",
+            _subject: `BPO Enquiry - ${form.company.trim()}`,
+            _replyto: form.email.trim(),
+            _template: "table",
+            _honey: form.website,
+          }),
+        }
+      );
 
-    setForm(initial);
+      const result = await response.json();
+
+      console.log("FormSubmit HTTP status:", response.status);
+      console.log("FormSubmit response:", result);
+
+      if (
+        !response.ok ||
+        (result.success !== true && result.success !== "true")
+      ) {
+        throw new Error(
+          result.message || `Submission failed (HTTP ${response.status}).`
+        );
+      }
+
+      toast.success("Your enquiry has been submitted successfully!");
+      setForm(initial);
+
+    } catch (error) {
+      console.error("BPO form submission error:", error);
+
+      if (error instanceof Error && error.name === "AbortError") {
+        toast.error("Request timed out. Please try again.");
+      } else {
+        toast.error(
+          error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again."
+        );
+      }
+
+    } finally {
+      clearTimeout(timeout);
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+    <form
+  action="https://formsubmit.co/vishal@ahaansoftware.com"
+  method="POST"
+  className="space-y-6"
+      noValidate
+    >
+      <input
+  type="hidden"
+  name="_subject"
+  value="New BPO Enquiry - Ahaan Software Consulting"
+/>
 
+<input
+  type="hidden"
+  name="_template"
+  value="table"
+/>
+     
       {/* Name & Company */}
       <div className="grid gap-5 sm:grid-cols-2">
 
@@ -99,6 +170,7 @@ export const BpoEnquiryForm = () => {
 
           <input
             id="bpo-name"
+            name="name"
             type="text"
             className={field}
             placeholder="Your name"
@@ -116,6 +188,7 @@ export const BpoEnquiryForm = () => {
 
           <input
             id="bpo-company"
+            name="company"
             type="text"
             className={field}
             placeholder="Company name"
@@ -136,6 +209,7 @@ export const BpoEnquiryForm = () => {
 
         <input
           id="bpo-email"
+          name="email"
           type="email"
           className={field}
           placeholder="name@company.com"
@@ -156,6 +230,7 @@ export const BpoEnquiryForm = () => {
 
           <select
             id="bpo-market"
+            name="market"
             className={`${field} cursor-pointer`}
             value={form.market}
             onChange={set("market")}
@@ -175,6 +250,7 @@ export const BpoEnquiryForm = () => {
 
           <select
             id="bpo-campaign"
+            name="campaign"
             className={`${field} cursor-pointer`}
             value={form.campaign}
             onChange={set("campaign")}
@@ -194,6 +270,7 @@ export const BpoEnquiryForm = () => {
 
           <select
             id="bpo-team"
+            name="teamSize"
             className={`${field} cursor-pointer`}
             value={form.teamSize}
             onChange={set("teamSize")}
@@ -245,6 +322,7 @@ export const BpoEnquiryForm = () => {
 
         <textarea
           id="bpo-details"
+          name="details"
           rows={5}
           className={`${field} resize-y`}
           placeholder="Tell us about your campaign, volumes, timelines and requirements..."
@@ -253,10 +331,10 @@ export const BpoEnquiryForm = () => {
         />
       </div>
 
-      {/* Honeypot */}
+      {/* Honeypot Spam Protection */}
       <input
         type="text"
-        name="website"
+        name="_honey"
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
@@ -270,7 +348,10 @@ export const BpoEnquiryForm = () => {
 
         <input
           type="checkbox"
+          name="consent"
+          value="Accepted"
           checked={form.consent}
+          required
           onChange={(e) =>
             setForm((f) => ({
               ...f,
@@ -299,9 +380,10 @@ export const BpoEnquiryForm = () => {
       {/* Submit Button */}
       <button
         type="submit"
-        className="shine-btn relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-r from-[#C48A18] to-[#E6B33C] px-8 py-3.5 font-semibold uppercase tracking-wide text-[#211807] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(196,138,24,0.25)]"
+        disabled={isSubmitting}
+        className="shine-btn relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-r from-[#C48A18] to-[#E6B33C] px-8 py-3.5 font-semibold uppercase tracking-wide text-[#211807] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_20px_rgba(196,138,24,0.25)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
       >
-        Discuss Your Campaign
+        {isSubmitting ? "Submitting..." : "Discuss Your Campaign"}
       </button>
 
     </form>
