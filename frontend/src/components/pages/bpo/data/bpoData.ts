@@ -14,7 +14,7 @@ import {
 /* Constants                                                           */
 /* ------------------------------------------------------------------ */
 export const BPO_BASE = "/bpo-contact-center-services";
-export const BPO_EMAIL = "support@ahaansoftware.com";
+export const BPO_EMAIL = "vishal@ahaansoftware.com";
 export const BPO_WEBSITE = "www.ahaansoftware.com";
 export const CALENDLY_URL =
   "https://calendly.com/leads-ahaansoftware/free-consultation";
