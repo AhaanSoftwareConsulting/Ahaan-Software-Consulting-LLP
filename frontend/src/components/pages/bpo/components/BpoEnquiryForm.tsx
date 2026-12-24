@@ -74,92 +74,90 @@ export const BpoEnquiryForm = () => {
 
     setIsSubmitting(true);
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-
-    try {
-      const response = await fetch(
-        `https://formsubmit.co/vishal@ahaansoftware.com`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          signal: controller.signal,
-          body: JSON.stringify({
-            name: form.name.trim(),
-            company: form.company.trim(),
-            email: form.email.trim(),
-            market: form.market,
-            campaign: form.campaign,
-            teamSize: form.teamSize,
-            engagement: form.engagement,
-            details: form.details,
-            consent: "Accepted",
-            _subject: `BPO Enquiry - ${form.company.trim()}`,
-            _replyto: form.email.trim(),
-            _template: "table",
-            _honey: form.website,
-          }),
-        }
-      );
-
-      const result = await response.json();
-
-      console.log("FormSubmit HTTP status:", response.status);
-      console.log("FormSubmit response:", result);
-
-      if (
-        !response.ok ||
-        (result.success !== true && result.success !== "true")
-      ) {
-        throw new Error(
-          result.message || `Submission failed (HTTP ${response.status}).`
-        );
-      }
-
-      toast.success("Your enquiry has been submitted successfully!");
-      setForm(initial);
-
-    } catch (error) {
-      console.error("BPO form submission error:", error);
-
-      if (error instanceof Error && error.name === "AbortError") {
-        toast.error("Request timed out. Please try again.");
-      } else {
-        toast.error(
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again."
-        );
-      }
-
-    } finally {
-      clearTimeout(timeout);
-      setIsSubmitting(false);
+try {
+  const response = await fetch(
+    "https://formsubmit.co/ajax/vishal@ahaansoftware.com",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: form.name.trim(),
+        company: form.company.trim(),
+        email: form.email.trim(),
+        market: form.market,
+        campaign: form.campaign,
+        teamSize: form.teamSize,
+        engagement: form.engagement,
+        details: form.details,
+        consent: "Accepted",
+        _subject: `BPO Enquiry - ${form.company.trim()}`,
+        _replyto: form.email.trim(),
+        _template: "table",
+        _honey: form.website,
+      }),
     }
+  );
+
+  const responseText = await response.text();
+
+  console.log("HTTP status:", response.status);
+  console.log("Raw FormSubmit response:", responseText);
+
+  let result;
+
+  try {
+    result = JSON.parse(responseText);
+  } catch {
+    throw new Error("FormSubmit returned an unexpected response.");
+  }
+
+  if (
+    !response.ok ||
+    (result.success !== true && result.success !== "true")
+  ) {
+    throw new Error(
+      result.message || `Submission failed (HTTP ${response.status}).`
+    );
+  }
+
+  toast.success("Your enquiry has been submitted successfully!");
+  setForm(initial);
+
+} catch (error) {
+  console.error("BPO form submission error:", error);
+
+  toast.error(
+    error instanceof Error
+      ? error.message
+      : "Something went wrong. Please try again."
+  );
+
+} finally {
+  setIsSubmitting(false);
+}
   };
 
   return (
     <form
-  action="https://formsubmit.co/vishal@ahaansoftware.com"
-  method="POST"
-  className="space-y-6"
+      onSubmit={handleSubmit}
+      className="space-y-6"
       noValidate
     >
-      <input
-  type="hidden"
-  name="_subject"
-  value="New BPO Enquiry - Ahaan Software Consulting"
-/>
+      {/* <input
+        type="hidden"
+        name="_subject"
+        value="New BPO Enquiry - Ahaan Software Consulting"
+      />
 
-<input
-  type="hidden"
-  name="_template"
-  value="table"
-/>
-     
+      <input
+        type="hidden"
+        name="_template"
+        value="table"
+      /> */}
+
       {/* Name & Company */}
       <div className="grid gap-5 sm:grid-cols-2">
 
